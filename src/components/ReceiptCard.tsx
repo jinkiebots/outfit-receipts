@@ -26,10 +26,12 @@ function Barcode() {
   );
 }
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 const PAPER_VARIANTS = [
-  "/assets/receipt1.png",
-  "/assets/receipt2.png",
-  "/assets/receipt3.png",
+  `${basePath}/assets/receipt1.png`,
+  `${basePath}/assets/receipt2.png`,
+  `${basePath}/assets/receipt3.png`,
 ];
 
 function getPaperVariant(id: string): string {
@@ -60,7 +62,7 @@ export const ReceiptCard = forwardRef<HTMLDivElement, ReceiptCardProps>(
       >
         {/* Silver tape on top */}
         <img
-          src="/assets/silver-tape.png"
+          src={`${basePath}/assets/silver-tape.png`}
           alt=""
           className="absolute z-20 pointer-events-none select-none"
           style={{

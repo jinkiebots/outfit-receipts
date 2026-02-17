@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f0eb;
+  --foreground: #171717;
+  --receipt-bg: #ffffff;
+  --receipt-text: #1a1a1a;
+  --receipt-muted: #6b6b6b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-receipt-bg: var(--receipt-bg);
+  --color-receipt-text: var(--receipt-text);
+  --color-receipt-muted: var(--receipt-muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-receipt: var(--font-receipt);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-receipt), monospace;
+}
+
+/* Dotted separator matching receipt style */
+.receipt-dots {
+  background-image: radial-gradient(circle, #1a1a1a 1px, transparent 1px);
+  background-size: 6px 6px;
+  background-position: center;
+  height: 3px;
+}
+
+/* Barcode styling */
+.barcode-bar {
+  display: inline-block;
+  height: 40px;
+  background: #1a1a1a;
+}
+
+.barcode-bar.thick {
+  width: 2.5px;
+  margin-right: 1px;
+}
+
+.barcode-bar.thin {
+  width: 1px;
+  margin-right: 1.5px;
+}
+
+/* Toast animation */
+@keyframes toast-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-out {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.toast-enter {
+  animation: toast-in 0.3s ease-out;
+}
+
+.toast-exit {
+  animation: toast-out 0.3s ease-in;
+}
